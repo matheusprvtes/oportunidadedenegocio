@@ -1038,8 +1038,8 @@
           <span>Ver os Meses</span>
           <span>↓</span>
         </a>
-        <a href="apresentacao-junho.html" class="btn-ghost" id="btn-junho-hero">
-          <span>Ver Junho agora</span>
+        <a href="apresentacao-outubro.html" class="btn-ghost" id="btn-outubro-hero">
+          <span>Ver Outubro agora</span>
           <span>→</span>
         </a>
       </div>
@@ -1146,15 +1146,6 @@
             <span class="month-tag">Dia do Campo</span>
             <span class="month-tag">Inverno</span>
           </div>
-          <div class="month-progress">
-            <div class="month-progress-label">
-              <span>Mês atual</span>
-              <span id="progress-pct">—%</span>
-            </div>
-            <div class="month-progress-bar">
-              <div class="month-progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
           <div class="month-arrow">
             <span>Ver apresentação</span>
             <div class="month-arrow-icon">→</div>
@@ -1244,32 +1235,38 @@
           </div>
         </a>
 
-        <!-- OUTUBRO -->
-        <a href="#outubro" class="month-card coming-soon" id="card-outubro"
-           aria-label="Outubro 2026 — Em breve">
-          <div class="lock-overlay" aria-hidden="true">
-            <div class="lock-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 1 1 6.2 0v2z"/></svg>
-            </div>
-          </div>
+        <!-- OUTUBRO — Tem apresentação -->
+        <a href="apresentacao-outubro.html" class="month-card active-month" id="card-outubro"
+           aria-label="Outubro 2026 — Ver apresentação completa">
           <div class="month-card-top">
             <div class="month-number">10</div>
             <div class="month-meta">
               <div class="month-emoji">🎃</div>
-              <div class="month-status">Em breve</div>
+              <div class="month-status" style="background:rgba(245,166,35,0.18);border-color:rgba(245,166,35,0.5);color:var(--gold)">
+                ✦ Disponível
+              </div>
             </div>
           </div>
           <div class="month-name">Outubro</div>
-          <div class="month-subtitle">Dia das Crianças · Halloween · Rosa Outubro</div>
+          <div class="month-subtitle">Outubro Rosa · Esquenta Black Friday · Halloween</div>
           <div class="month-tags">
-            <span class="month-tag">Dia das Crianças</span>
-            <span class="month-tag">Halloween</span>
             <span class="month-tag">Outubro Rosa</span>
-            <span class="month-tag">Dia do Professor</span>
+            <span class="month-tag">Lista VIP Black</span>
+            <span class="month-tag">Halloween</span>
+            <span class="month-tag">Dia das Crianças</span>
+          </div>
+          <div class="month-progress">
+            <div class="month-progress-label">
+              <span>Mês atual</span>
+              <span id="progress-pct">—%</span>
+            </div>
+            <div class="month-progress-bar">
+              <div class="month-progress-fill" id="progress-fill"></div>
+            </div>
           </div>
           <div class="month-arrow">
-            <span>Em breve</span>
-            <div class="month-arrow-icon">⏳</div>
+            <span>Ver apresentação</span>
+            <div class="month-arrow-icon">→</div>
           </div>
         </a>
 
@@ -1383,13 +1380,13 @@
 
     cards.forEach(card => observer.observe(card));
 
-    /* ---- Progress bar for current month (Junho) ---- */
-    function updateJunhoProgress() {
+    /* ---- Progress bar for current month (Outubro) ---- */
+    function updateMonthProgress() {
       const now = new Date();
       const month = now.getMonth();
-      if (month === 5) {
-        const start = new Date(now.getFullYear(), 5, 1);
-        const end   = new Date(now.getFullYear(), 6, 1);
+      if (month === 9) {
+        const start = new Date(now.getFullYear(), 9, 1);
+        const end   = new Date(now.getFullYear(), 10, 1);
         const pct   = Math.round(((now - start) / (end - start)) * 100);
         const fill  = document.getElementById('progress-fill');
         const label = document.getElementById('progress-pct');
@@ -1399,7 +1396,7 @@
         }
       }
     }
-    updateJunhoProgress();
+    updateMonthProgress();
 
     /* ---- Floating particles ---- */
     (function spawnParticles() {
